@@ -1,0 +1,4 @@
+# Run the pipeline every day at 6:15 AM Pacific. It only queues proposals;
+# nothing is written to the CRM until a reviewer approves it.
+CRON_TZ=America/Los_Angeles
+15 6 * * * cd /opt/bellhaven-crm-sync && . ./.env && .venv/bin/python run_pipeline.py >> logs/pipeline.log 2>&1
